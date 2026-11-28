@@ -1,14 +1,16 @@
-# System Resource Monitoring Setup
+# 📊 Containerized System Resource Monitoring Stack
 
-A local time-series monitoring stack built on Ubuntu (WSL2) using Docker Compose with Telegraf, InfluxDB, and Grafana.
+A real-time system observability stack built using **Docker Compose**, **Telegraf**, **InfluxDB**, and **Grafana** on **Ubuntu (WSL2)** to collect, store, and visualize Linux host telemetry.
 
-## What Each Tool Does
-- **Telegraf**: Collects CPU, memory, disk, and network metrics at 10-second intervals.
-- **InfluxDB**: Stores time-series metrics in the `metrics` bucket.
-- **Grafana**: Displays a four-panel dashboard (`CPU Usage %`, `Memory Used %`, `Disk Used %`, and `Network Received (bytes/s)`) using Flux queries.
+> ⚠️ **Note:** This project runs locally in a containerized environment on Ubuntu (WSL2) and demonstrates practical infrastructure monitoring, time-series metric ingestion, and load validation.
 
-## How to Run
-Start the stack from the project folder:
+---
 
-```bash
-docker compose up -d
+## 📁 Project Structure
+
+```text
+/
+├── docker-compose.yml       # Orchestrates Telegraf, InfluxDB, and Grafana containers
+├── telegraf.conf            # Agent configuration for 10s CPU, memory, disk, and network polling
+├── System Monitoring.png    # Live 4-panel Grafana dashboard capture under stress load
+└── README.md                # Architecture and deployment documentation
